@@ -1,0 +1,9 @@
+{
+  "name": "I.D.E.E. - Assistance explorateur",
+  "short_name": "I.D.E.E.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#08171d",
+  "theme_color": "#07151b",
+  "icons": []
+}

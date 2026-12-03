@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07151b" />
+    <title>IDE.E — Assistance explorateur</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M24 4 41 14v20L24 44 7 34V14Z"/><path d="m24 11 10 6v14l-10 6-10-6V17Z"/><circle cx="24" cy="24" r="4"/></svg>
+          </div>
+          <div>
+            <strong>I.D.E.E.</strong>
+            <span>Mission Namib</span>
+          </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Navigation principale">
+          <button class="nav-item active" data-view="cockpit" type="button">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 7h4v4H7zm6 0h4v4h-4zm-6 6h4v4H7zm6 0h4v4h-4z"/></svg>
+            <span>Cockpit</span>
+          </button>
+          <button class="nav-item" data-view="checklist" type="button">
+            <svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-5"/><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 16h8"/></svg>
+            <span>Check-list</span>
+          </button>
+          <button class="nav-item" data-view="missions" type="button">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M12 3v2M21 12h-2M12 21v-2M3 12h2"/></svg>
+            <span>Planification</span>
+          </button>
+          <button class="nav-item" data-view="vigilance" type="button">
+            <svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 10h.01M15 10h.01"/></svg>
+            <span>Télé-assistance</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-status">
+          <span class="status-dot"></span>
+          <div><strong>LIEN SATELLITE</strong><span>Signal optimal · 98%</span></div>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Nuit 118 · Base Namib</p>
+            <h1 id="page-title">Bonjour, Explorateur</h1>
+          </div>
+          <div class="top-actions">
+            <button class="icon-button" id="alert-button" type="button" aria-label="Alertes">
+              <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
+              <span class="notification-badge">2</span>
+            </button>
+            <button class="profile-button" type="button" aria-label="Profil">
+              <span>SL</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="view active" id="cockpit-view">
+          <div class="dashboard-grid">
+            <article class="card hero-card">
+              <div class="hero-top">
+                <div>
+                  <p class="card-label">Position actuelle</p>
+                  <h2>Camp principal</h2>
+                </div>
+                <span class="live-tag"><i></i> Temps réel</span>
+              </div>
+              <div class="map">
+                <svg class="map-grid" viewBox="0 0 800 340" preserveAspectRatio="none" aria-hidden="true">
+                  <g fill="none" stroke="currentColor">
+                    <path d="M0 70h800M0 140h800M0 210h800M0 280h800"/>
+                    <path d="M100 0v340M200 0v340M300 0v340M400 0v340M500 0v340M600 0v340M700 0v340"/>
+                    <path d="M-20 290C100 250 130 80 280 100S490 300 650 170s170-60 190-20" class="route"/>
+                  </g>
+                </svg>
+                <div class="map-pin camp-pin"><span></span><b>Base</b></div>
+                <div class="map-pin heli-pin"><span></span><b>Hélisurface</b></div>
+                <div class="map-pin danger-pin"><span></span><b>Serpent détecté</b></div>
+              </div>
+              <div class="coordinates">
+                <div><span>LATITUDE</span><strong>24°36'18"S</strong></div>
+                <div><span>LONGITUDE</span><strong>15°27'42"E</strong></div>
+                <div><span>ALTITUDE</span><strong>756 m</strong></div>
+              </div>
+            </article>
+
+            <article class="card weather-card">
+              <div class="card-heading">
+                <div>
+                  <p class="card-label">Météo locale</p>
+                  <h2>Aujourd'hui</h2>
+                </div>
+                <span class="weather-icon" aria-hidden="true">☀</span>
+              </div>
+              <div class="temperature"><strong id="temperature">47</strong><span>°C</span></div>
+              <p class="weather-description">Temps sec · Risque élevé</p>
+              <div class="weather-stats">
+                <div><span>VENT</span><strong>18 km/h</strong></div>
+                <div><span>HYGROM.</span><strong>12 %</strong></div>
+                <div><span>UV</span><strong>11+</strong></div>
+              </div>
+              <button class="text-button" type="button" id="forecast-button">Prévisions 24h <span>→</span></button>
+            </article>
+
+            <article class="card heat-card">
+              <div class="card-heading">
+                <div>
+                  <p class="card-label">État physiologique</p>
+                  <h2>Vigilance</h2>
+                </div>
+                <span class="risk-badge">Élevé</span>
+              </div>
+              <div class="vital-ring">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle cx="60" cy="60" r="48" class="ring-track"/>
+                  <circle cx="60" cy="60" r="48" class="ring-value"/>
+                </svg>
+                <div><strong>72</strong><span>%</span><small>Indice santé</small></div>
+              </div>
+              <div class="heat-warning">
+                <svg viewBox="0 0 24 24"><path d="M12 3 2 21h20Z"/><path d="M12 9v5M12 17h.01"/></svg>
+                <div><strong>Risque de coup de chaleur</strong><span>Repos conseillé avant départ</span></div>
+              </div>
+            </article>
+
+            <article class="card activity-card">
+              <div class="card-heading">
+                <div>
+                  <p class="card-label">Équipements</p>
+                  <h2>Ressources</h2>
+                </div>
+                <button class="icon-button small" type="button" aria-label="Options">•••</button>
+              </div>
+              <div class="resource-list">
+                <div class="resource-row">
+                  <div class="resource-icon battery"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4M7 10h8v4H7z"/></svg></div>
+                  <div><strong>Batterie mule QrX16</strong><span>Autonomie estimée : 6h</span></div>
+                  <b>84%</b>
+                </div>
+                <div class="resource-row">
+                  <div class="resource-icon water"><svg viewBox="0 0 24 24"><path d="M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13Z"/><path d="M9 16c.5 2 2 3 4 3"/></svg></div>
+                  <div><strong>Réserve d'eau</strong><span>Niveau du réservoir principal</span></div>
+                  <b>62 L</b>
+                </div>
+                <div class="resource-row">
+                  <div class="resource-icon radio"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="13" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M8 6l3-3"/></svg></div>
+                  <div><strong>Radio satellite</strong><span>Prêt pour mission</span></div>
+                  <b class="ok">OK</b>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="checklist-view">
+          <div class="section-toolbar">
+            <div>
+              <p class="card-label">Sortie extravéhiculaire</p>
+              <h2>Préparation du raid</h2>
+            </div>
+            <span class="completion"><strong id="completed-count">0</strong> / <span id="total-count">0</span></span>
+          </div>
+          <div class="checklist-layout">
+            <article class="card checklist-card">
+              <div id="checklist"></div>
+              <button class="primary-button" id="complete-departure" type="button">Valider la préparation</button>
+            </article>
+            <article class="card kit-card">
+              <p class="card-label">Paquetage recommandé</p>
+              <h2>Raid 4 jours</h2>
+              <div class="kit-summary">
+                <div><strong>68</strong><span>kg estimés</span></div>
+                <div><strong>18</strong><span>éléments</span></div>
+              </div>
+              <div class="weight-bar"><span></span></div>
+              <p>Charge tolérée pour les conditions actuelles</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="missions-view">
+          <div class="section-toolbar">
+            <div><p class="card-label">Programme scientifique</p><h2>Opérations du jour</h2></div>
+            <button class="primary-button compact" id="add-task" type="button">+ Nouvelle tâche</button>
+          </div>
+          <div class="timeline" id="timeline"></div>
+        </section>
+
+        <section class="view" id="vigilance-view">
+          <div class="vigilance-layout">
+            <article class="card test-card">
+              <p class="card-label">Test automatique</p>
+              <h2>Évaluation de vigilance</h2>
+              <div class="test-orbit" id="test-orbit">
+                <div class="pulse-ring"></div>
+                <button type="button" id="start-test">Démarrer</button>
+              </div>
+              <p class="test-instruction" id="test-instruction">Maintenez le niveau de réaction demandé.</p>
+            </article>
+            <article class="card qg-card">
+              <p class="card-label">Star Command</p>
+              <h2>Transmission QG</h2>
+              <div class="connection-status"><span></span><strong>Connecté</strong></div>
+              <dl>
+                <div><dt>Dernière transmission</dt><dd>Il y a 2 min</dd></div>
+                <div><dt>Tests validés</dt><dd id="tests-valides">3 / 3</dd></div>
+                <div><dt>Prochaine alerte</dt><dd>À 18:30</dd></div>
+              </dl>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <nav class="mobile-nav" aria-label="Navigation mobile">
+        <button class="active" data-view="cockpit" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/></svg><span>Cockpit</span></button>
+        <button data-view="checklist" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 12l3 3 7-7"/></svg><span>Check-list</span></button>
+        <button data-view="missions" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Mission</span></button>
+        <button data-view="vigilance" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg><span>Vigilance</span></button>
+      </nav>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <div class="modal-backdrop" id="modal-backdrop">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" id="modal-close" type="button" aria-label="Fermer">×</button>
+        <p class="card-label">Prévisions</p>
+        <h2 id="modal-title">Prochaines 24 heures</h2>
+        <div class="forecast" id="forecast"></div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
