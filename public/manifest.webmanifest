@@ -1,0 +1,14 @@
+{
+  "name": "Namib Mission Control",
+  "short_name": "Namib",
+  "description": "Cockpit d’assistance pour explorateur en conditions extrêmes",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f6f1",
+  "theme_color": "#17211d",
+  "icons": [
+    { "src": "/namib-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
